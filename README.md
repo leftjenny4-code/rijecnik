@@ -1,4 +1,4 @@
-# Bukvar — projekat
+# Rijecnik — projekat
 
 ## Šta je uključeno
 - `index.html` — izgled igre
@@ -8,7 +8,7 @@
 - `icons/` — ikone aplikacije
 
 ## 1. Objavljivanje na GitHub Pages
-1. Na GitHubu napravi novi **Public** repository, npr. `bukvar`.
+1. Na GitHubu napravi novi **Public** repository, npr. `rijecnik`.
 2. Raspakuj ZIP na računaru.
 3. U repository klikni **Add file → Upload files**.
 4. Prevuci sve fajlove i folder `icons` (ne samo ZIP).
@@ -16,7 +16,7 @@
 6. Otvori **Settings → Pages**.
 7. Pod **Build and deployment** izaberi **Deploy from a branch**.
 8. Izaberi `main` i `/ (root)`, pa **Save**.
-9. Sačekaj objavu. Link će biti `https://TVOJ-GITHUB-NADIMAK.github.io/bukvar/`.
+9. Sačekaj objavu. Link će biti `https://TVOJ-GITHUB-NADIMAK.github.io/rijecnik/`.
 
 ## 2. Instalacija kao aplikacija (PWA)
 1. Otvori objavljeni HTTPS link u Chromeu na Androidu.
