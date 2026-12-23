@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f3eb">
+<meta name="description" content="Bukvar – zabavna igra pogađanja bosanskih riječi.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Bukvar — Riječ dana</title>
+<style>
+:root{color-scheme:light;--bg:#f6f3eb;--paper:#fffefa;--ink:#252820;--muted:#77796f;--line:#d9d8ce;--green:#438b68;--yellow:#c69a3e;--gray:#777d83;--accent:#315f4a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100dvh}
+.app{max-width:540px;margin:auto;padding:22px 16px 30px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.eyebrow{font-size:10px;letter-spacing:.16em;font-weight:800;color:var(--muted)}h1{font-size:32px;letter-spacing:-1.5px;margin:2px 0 0;font-weight:950}.dot{color:var(--green)}.tag{font-size:12px;color:var(--muted);text-align:right;line-height:1.5}
+.stats{display:flex;justify-content:center;gap:34px;padding:17px 0 12px}.stat{text-align:center}.stat b{display:block;font-size:21px}.stat span{font-size:11px;color:var(--muted)}
+.intro{text-align:center;font-size:13px;color:var(--muted);margin:8px 0 18px}.board{display:grid;gap:7px;justify-content:center;margin:0 auto 17px}.row{display:grid;grid-template-columns:repeat(5, min(13vw,54px));gap:7px}.tile{width:min(13vw,54px);height:min(13vw,54px);border:2px solid var(--line);border-radius:8px;display:grid;place-items:center;font-size:23px;font-weight:850;text-transform:uppercase;background:var(--paper);transition:transform .12s}.tile.filled{border-color:#999b91}.tile.correct,.key.correct{background:var(--green);border-color:var(--green);color:white}.tile.present,.key.present{background:var(--yellow);border-color:var(--yellow);color:white}.tile.absent,.key.absent{background:var(--gray);border-color:var(--gray);color:white}
+.message{height:30px;text-align:center;font-size:13px;font-weight:700}.keyboard{display:grid;gap:7px;margin:8px 0 17px}.keyrow{display:flex;justify-content:center;gap:5px}.key{height:47px;min-width:0;flex:1;max-width:43px;border:0;border-radius:7px;background:#e5e3d9;color:var(--ink);font-size:14px;font-weight:750;cursor:pointer}.key.wide{max-width:66px;font-size:11px}.actions{display:flex;justify-content:center;gap:9px}.btn{border:1px solid var(--line);border-radius:9px;padding:11px 17px;font-weight:750;background:var(--paper);color:var(--ink);cursor:pointer}.btn.primary{background:var(--accent);color:white;border-color:var(--accent)}.legend{margin-top:22px;padding-top:15px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:center;gap:13px;flex-wrap:wrap}.legend span{display:flex;align-items:center;gap:5px}.swatch{width:11px;height:11px;border-radius:3px}.foot{text-align:center;font-size:10px;color:var(--muted);margin-top:15px}.modal{position:fixed;inset:0;background:#0008;display:none;place-items:center;padding:20px}.modal.show{display:grid}.dialog{background:var(--paper);padding:24px;border-radius:16px;max-width:340px;text-align:center;box-shadow:0 15px 60px #0003}.dialog h2{margin:0 0 8px}.dialog p{color:var(--muted);font-size:14px;line-height:1.5}.small{font-size:11px;color:var(--muted);margin-top:12px}
+@media(max-width:360px){.app{padding:16px 10px}.key{height:42px;font-size:12px}.keyrow{gap:3px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top"><div><div class="eyebrow">BOSANSKA IGRA RIJEČI</div><h1>BUKVAR<span class="dot">.</span></h1></div><div class="tag">Šest pokušaja<br>Jedna skrivena riječ</div></header>
+<section class="stats" aria-label="Statistika"><div class="stat"><b id="wins">0</b><span>Pobjede</span></div><div class="stat"><b id="played">0</b><span>Odigrano</span></div><div class="stat"><b id="streak">0</b><span>Niz</span></div></section>
+<p class="intro">Pogodi skrivenu riječ od pet slova.</p>
+<div id="board" class="board" aria-label="Tabla za pogađanje"></div>
+<div id="message" class="message" role="status" aria-live="polite">Sretno! Pronađi skrivenu riječ.</div>
+<div id="keyboard" class="keyboard" aria-label="Tastatura"></div>
+<div class="actions"><button class="btn primary" id="enter">POTVRDI ↵</button><button class="btn" id="new">↻ Nova igra</button></div>
+<div class="legend"><span><i class="swatch" style="background:var(--green)"></i>Tačno mjesto</span><span><i class="swatch" style="background:var(--yellow)"></i>Postoji u riječi</span><span><i class="swatch" style="background:var(--gray)"></i>Nema u riječi</span></div>
+<div class="foot">Mali izazov za ljubitelje bosanskog jezika 🇧🇦 · Riječ dana</div>
+</main>
+<div class="modal" id="modal"><div class="dialog"><h2 id="result-title">Bravo!</h2><p id="result-text"></p><button class="btn primary" id="again">Igraj ponovo</button></div></div>
+<script src="game.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js"))}</script>
+</body></html>
